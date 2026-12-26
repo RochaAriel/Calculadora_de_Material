@@ -26,3 +26,17 @@ npm run build    # gera a pasta dist/, pronta para qualquer hospedagem estática
 - Filamentos e preços: `src/domain/filaments.ts`
 - Regra de cálculo: `src/domain/pricing.ts`
 - Valores iniciais dos campos: `INITIAL_FORM` em `src/App.tsx`
+
+## Deploy na DigitalOcean (App Platform)
+
+A configuração está em `.do/app.yaml`. Cada push na `main` roda os testes, gera o build e publica. Se um teste falhar, a versão anterior continua no ar.
+
+Pelo painel, crie um app do tipo **Static Site** a partir deste repositório com:
+
+| Campo | Valor |
+| --- | --- |
+| Branch | `main` |
+| Build command | `npm ci --include=dev && npm test && npm run build` |
+| Output directory | `dist` |
+
+Pela linha de comando: `doctl apps create --spec .do/app.yaml`

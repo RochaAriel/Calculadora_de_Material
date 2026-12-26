@@ -1,0 +1,14 @@
+# DigitalOcean App Platform: site estático, publicado a cada push na main.
+name: calculadora-de-material
+region: nyc
+static_sites:
+  - name: web
+    github:
+      repo: RochaAriel/Calculadora_de_Material
+      branch: main
+      deploy_on_push: true
+    source_dir: /
+    environment_slug: node-js
+    build_command: npm ci --include=dev && npm test && npm run build
+    output_dir: dist
+    index_document: index.html
